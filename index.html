@@ -51,11 +51,13 @@ a{color:inherit}
 /* 写真に重ねる「スペシャルSALE」 */
 .show__frame{position:absolute;inset:14px;z-index:4;border:1px solid rgba(255,255,255,.55);pointer-events:none}
 /* 写真の上部だけ少し暗くして白文字を読ませる(影は使わない) */
-.show__shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(12,9,7,.62) 0%,rgba(12,9,7,.28) 34%,rgba(12,9,7,0) 56%)}
+.show__shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(12,9,7,.62) 0%,rgba(12,9,7,.28) 34%,rgba(12,9,7,0) 56%),radial-gradient(ellipse 75% 48% at 0% 100%,rgba(12,9,7,.68) 0%,rgba(12,9,7,.3) 55%,rgba(12,9,7,0) 100%)}
+.fv-off{position:absolute;z-index:4;left:32px;bottom:30px;color:#fff;text-align:left;line-height:1;animation:saleIn 1.6s cubic-bezier(.22,1,.36,1) .6s both}
+.fv-off .off{font-size:60px}
 .sale{position:absolute;z-index:4;top:34px;left:0;right:0;color:#fff;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1}
-.sale__sm{display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;letter-spacing:.32em;padding-left:.32em}
+.sale__sm{display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;letter-spacing:.14em;padding-left:.14em}
 .sale__sm::before,.sale__sm::after{content:"";width:34px;border-top:1px solid rgba(255,255,255,.8)}
-.sale__big{display:block;margin-top:10px;font-size:64px;letter-spacing:.02em;white-space:nowrap}
+.sale__big{display:block;margin-top:10px;font-size:64px;letter-spacing:-.01em;white-space:nowrap}
 .sale__big i{font-style:italic;font-weight:500}
 .sale{animation:saleIn 1.6s cubic-bezier(.22,1,.36,1) .3s both}
 @keyframes saleIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
@@ -120,7 +122,7 @@ a{color:inherit}
 .price__ref{margin-top:4px;font-size:15px}
 .price__row{display:flex;justify-content:center;align-items:center;gap:14px;margin-top:6px}
 .price__row .off{font-size:52px;color:var(--red)}
-.price__num{font-family:"Jost",sans-serif;font-weight:500;font-size:58px;line-height:1.1;letter-spacing:-.01em}
+.price__num{color:var(--red);font-family:"Jost",sans-serif;font-weight:500;font-size:58px;line-height:1.1;letter-spacing:-.01em}
 .price__num small{font-family:"Noto Sans JP",sans-serif;font-size:22px;font-weight:700;margin-left:2px}
 .price__note{font-size:14px}
 .btn{display:block;margin:22px auto 0;max-width:420px;background:var(--ink);color:#fff;text-decoration:none;font-size:19px;font-weight:700;padding:18px 16px;letter-spacing:.06em;transition:opacity .2s;border-bottom:3px solid var(--gold)}
@@ -142,7 +144,7 @@ a{color:inherit}
 /* ---------- 表示アニメ(控えめ) ---------- */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
 .rv.is-in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.show__img img{animation:none!important;transform:none}.sale{animation:none}}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.show__img img{animation:none!important;transform:none}.sale,.fv-off{animation:none}}
 
 /* ---------- PC：両脇レール ---------- */
 .rail{display:none}
@@ -169,6 +171,7 @@ a{color:inherit}
   .price__num{font-size:68px}
   .sale__big{font-size:84px}
   .sale__sm{font-size:24px}
+  .fv-off .off{font-size:80px}
 }
 </style>
 </head>
@@ -194,6 +197,7 @@ a{color:inherit}
       <div class="show__shade"></div>
       <div class="show__frame"></div>
       <p class="sale"><span class="sale__sm">Christmas Cake</span><span class="sale__big"><i>Special</i> Sale</span></p>
+      <p class="fv-off"><span class="off"><b>15<span class="t">〜</span>20</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span></p>
     </div>
     <div class="show__nav" id="showNav"></div>
     <div class="fv__body">
