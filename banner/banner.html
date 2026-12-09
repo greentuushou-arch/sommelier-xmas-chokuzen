@@ -26,9 +26,12 @@ body{background:var(--ink);font-family:"Noto Sans JP",sans-serif;color:#fff;over
 .off__u{display:flex;flex-direction:column;align-items:flex-start;gap:.04em;margin-left:.05em}
 .off__u i{font-style:normal;display:block;line-height:.9;font-family:"Jost",sans-serif}
 .off__u .p{font-weight:500;font-size:.6em}.off__u .o{font-weight:600;font-size:.4em;letter-spacing:.02em}
-.dt{display:flex;align-items:baseline;gap:10px;line-height:1;white-space:nowrap}
-.dt b{font-family:"Jost",sans-serif;font-weight:400}
-.dt span{font-weight:500}
+/* 日付：数字はすべてJost、曜日は金の丸、「まで」だけ和文 */
+.dt{display:flex;align-items:center;line-height:1;white-space:nowrap;font-family:"Jost",sans-serif;font-weight:400}
+.dt b{font-weight:400;letter-spacing:.01em}
+.dt .w{display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;margin:0 .45em 0 .3em;border:1px solid var(--gold);border-radius:50%;color:var(--gold);font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:.32em}
+.dt .t{font-size:.46em;letter-spacing:.02em}
+.dt .m{font-family:"Noto Sans JP",sans-serif;font-weight:500;font-size:.36em;margin-left:.25em}
 .rule{border-top:1px solid rgba(192,143,90,.5)}
 
 /* ===== 1600x900 ===== */
@@ -42,7 +45,7 @@ body{background:var(--ink);font-family:"Noto Sans JP",sans-serif;color:#fff;over
 .s900 .ja{font-size:52px;margin-top:6px}
 .s900 .rule{width:520px;margin:34px 0 30px}
 .s900 .off{font-size:150px}
-.s900 .dt{margin-top:28px}.s900 .dt b{font-size:88px}.s900 .dt span{font-size:42px}
+.s900 .dt{margin-top:30px;font-size:88px}
 
 /* ===== 1600x311 ===== */
 .s311{width:1600px;height:311px;grid-template-columns:456px minmax(0,1fr) 24px}
@@ -57,7 +60,7 @@ body{background:var(--ink);font-family:"Noto Sans JP",sans-serif;color:#fff;over
 .s311 .vr{width:1px;height:180px;background:rgba(192,143,90,.5)}
 .s311 .ja{font-size:34px;margin-top:4px}
 .s311 .off{font-size:80px}
-.s311 .dt{margin-top:14px}.s311 .dt b{font-size:50px}.s311 .dt span{font-size:26px}
+.s311 .dt{margin-top:14px;font-size:54px}
 
 /* ===== 1200x1200 ===== */
 .s1200{width:1200px;height:1200px;grid-template-rows:500px minmax(0,1fr) 30px}
@@ -70,7 +73,7 @@ body{background:var(--ink);font-family:"Noto Sans JP",sans-serif;color:#fff;over
 .s1200 .row{display:flex;align-items:center;gap:44px;margin-top:26px}
 .s1200 .vr{width:1px;height:150px;background:rgba(192,143,90,.5)}
 .s1200 .off{font-size:150px}
-.s1200 .dt{flex-direction:column;align-items:center;gap:10px}.s1200 .dt b{font-size:104px}.s1200 .dt span{font-size:44px}
+.s1200 .dt{flex-wrap:wrap;justify-content:center;width:330px;row-gap:14px;font-size:104px}.s1200 .dt b{width:100%;text-align:center}.s1200 .dt .w{margin-left:0}
 </style></head><body>
 <div class="bn" id="bn"></div>
 <script>
@@ -82,7 +85,7 @@ var sp = '<p class="sp"><i>Special</i> Sale</p>';
 var lb = '<p class="lb">とっておきの3種</p>';
 var ja = '<p class="ja">クリスマスにまだ間に合う</p>';
 var off = '<p class="off"><b>15<span class="t">〜</span>20</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></p>';
-var dt = '<p class="dt"><b>12/18</b><span>(金)10:00まで</span></p>';
+var dt = '<p class="dt"><b>12/18</b><span class="w">金</span><span class="t">10:00</span><span class="m">まで</span></p>';
 var bn = document.getElementById('bn');
 bn.className = 'bn s' + s;
 if (s === '311'){
