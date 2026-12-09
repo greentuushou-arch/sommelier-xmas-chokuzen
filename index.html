@@ -49,13 +49,16 @@ a{color:inherit}
 .show__img.is-on img,.show__img.is-prev img{animation:kb 9s linear forwards}
 @keyframes kb{from{transform:scale(1.1)}to{transform:scale(1)}}
 /* 写真に重ねる「スペシャルSALE」 */
-.show__frame{position:absolute;inset:14px;z-index:3;border:1px solid rgba(255,255,255,.55);pointer-events:none}
-.sale{position:absolute;z-index:4;top:28px;left:50%;transform:translateX(-50%);width:max-content;max-width:calc(100% - 56px);background:rgba(20,17,15,.86);color:#fff;text-align:center;padding:14px 24px 16px;border-top:2px solid var(--gold);border-bottom:2px solid var(--gold)}
-.sale__sm{display:block;font-family:var(--serif);font-size:15px;letter-spacing:.24em;color:var(--gold)}
-.sale__big{display:block;margin-top:4px;font-family:var(--serif);font-weight:500;font-size:32px;line-height:1.15;letter-spacing:.06em;white-space:nowrap}
-.sale__big b{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:1.12em;letter-spacing:.04em;color:var(--gold);margin-left:.08em}
-.sale{animation:saleIn 1.4s cubic-bezier(.22,1,.36,1) .3s both}
-@keyframes saleIn{from{opacity:0;transform:translate(-50%,-14px)}to{opacity:1;transform:translate(-50%,0)}}
+.show__frame{position:absolute;inset:14px;z-index:4;border:1px solid rgba(255,255,255,.55);pointer-events:none}
+/* 写真の上部だけ少し暗くして白文字を読ませる(影は使わない) */
+.show__shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(12,9,7,.62) 0%,rgba(12,9,7,.28) 34%,rgba(12,9,7,0) 56%)}
+.sale{position:absolute;z-index:4;top:34px;left:0;right:0;color:#fff;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1}
+.sale__sm{display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;letter-spacing:.32em;padding-left:.32em}
+.sale__sm::before,.sale__sm::after{content:"";width:34px;border-top:1px solid rgba(255,255,255,.8)}
+.sale__big{display:block;margin-top:10px;font-size:64px;letter-spacing:.02em;white-space:nowrap}
+.sale__big i{font-style:italic;font-weight:500}
+.sale{animation:saleIn 1.6s cubic-bezier(.22,1,.36,1) .3s both}
+@keyframes saleIn{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 .show__nav{display:flex;justify-content:center;border-bottom:1px solid rgba(177,132,82,.45)}
 .show__nav button{flex:1;appearance:none;background:none;border:0;color:rgba(255,255,255,.55);font:inherit;font-size:14px;font-weight:500;letter-spacing:.08em;padding:14px 4px 12px;cursor:pointer;position:relative;transition:color .4s}
 .show__nav button::after{content:"";position:absolute;left:18%;right:18%;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left}
@@ -164,7 +167,8 @@ a{color:inherit}
   .fv__deal .off{font-size:104px}
   .ttl,.item__name{font-size:30px}
   .price__num{font-size:68px}
-  .sale__big{font-size:44px}
+  .sale__big{font-size:84px}
+  .sale__sm{font-size:24px}
 }
 </style>
 </head>
@@ -187,8 +191,9 @@ a{color:inherit}
   <!-- ===== FV ===== -->
   <header class="fv">
     <div class="show"><div id="show"></div>
+      <div class="show__shade"></div>
       <div class="show__frame"></div>
-      <p class="sale"><span class="sale__sm">クリスマスケーキ</span><span class="sale__big">スペシャル<b>SALE</b></span></p>
+      <p class="sale"><span class="sale__sm">Christmas Cake</span><span class="sale__big"><i>Special</i> Sale</span></p>
     </div>
     <div class="show__nav" id="showNav"></div>
     <div class="fv__body">
