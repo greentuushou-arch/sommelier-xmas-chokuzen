@@ -136,7 +136,12 @@ a{color:inherit}
 .notes ul{list-style:none;margin-top:16px;border-top:1px solid var(--line)}
 .notes li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
 .back{display:inline-block;margin-top:28px;font-size:16px;font-weight:500;color:var(--gold);text-underline-offset:5px}
-.foot{background:var(--ink);color:#e9e1d5;text-align:center;font-size:14px;padding:22px 20px;font-family:var(--serif);letter-spacing:.1em}
+/* ---------- ヘッダー(ロゴ→ショップトップ) ---------- */
+.head{background:var(--ink);text-align:center;padding:18px 20px 16px;border-bottom:1px solid rgba(177,132,82,.45)}
+.head a{display:inline-block;transition:opacity .2s}
+.head a:hover{opacity:.75}
+.head img{width:220px;height:auto}
+@media (min-width:600px){.head img{width:260px}}
 
 /* ---------- 両脇の粉雪 ---------- */
 .snow{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
@@ -161,7 +166,7 @@ a{color:inherit}
   .rail a{display:block;text-decoration:none;margin-top:14px}
   .rail a img{width:104px;height:104px;object-fit:cover;border-radius:12px;margin:0 auto 8px;transition:transform .3s}
   .rail .rail__shop{margin:0 0 22px;padding-bottom:18px;border-bottom:1px dotted var(--side-gold)}
-  .rail .rail__shop img{width:200px;height:auto;border-radius:0;object-fit:contain;filter:brightness(0) invert(1);margin:0 auto 10px}
+  .rail .rail__shop img{width:200px;height:auto;border-radius:0;object-fit:contain;margin:0 auto 10px}
   .rail .rail__shop:hover img{transform:none;opacity:.8}
   .rail .rail__shop span{color:var(--side-gold)}
   .rail a:hover img{transform:scale(1.04)}
@@ -194,6 +199,9 @@ a{color:inherit}
 <aside class="rail rail--r" id="railItems"></aside>
 
 <main class="page">
+
+  <!-- ===== ヘッダー ===== -->
+  <div class="head"><a href="https://www.rakuten.co.jp/bellevie-harima/"><img src="img/logo-white.svg" alt="ソムリエアットギフト 楽天市場店"></a></div>
 
   <!-- ===== FV ===== -->
   <header class="fv">
@@ -264,7 +272,6 @@ a{color:inherit}
     <a class="back" href="https://www.rakuten.ne.jp/gold/bellevie-harima/event/xmascake/index.html">ほかのクリスマスケーキも見る</a>
   </section>
 
-  <footer class="foot">ソムリエ＠ギフト</footer>
 </main>
 
 <script>
@@ -308,7 +315,7 @@ var ITEMS = [
 var ITEM_URL = 'https://item.rakuten.co.jp/bellevie-harima/';
 /* PC右レール最上部：ショップロゴ → 楽天ショップトップ */
 var SHOP_LINK = '<a class="rail__shop" href="https://www.rakuten.co.jp/bellevie-harima/">' +
-  '<img src="https://www.rakuten.ne.jp/gold/bellevie-harima/sitedesign/img/header/new_logo.svg" alt="ソムリエアットギフト 楽天市場店">' +
+  '<img src="img/logo-white.svg" alt="ソムリエアットギフト 楽天市場店">' +
   '<span>ショップトップへ</span></a>';
 var SLIDE_MS = 6500;
 
