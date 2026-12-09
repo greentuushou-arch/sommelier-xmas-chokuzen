@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Jost:wght@400;500;600&family=Noto+Sans+JP:wght@500;700&display=block" rel="stylesheet">
+<style>
+:root{--ink:#14110f;--gold:#c08f5a;--cream:#e9e1d5}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--ink);font-family:"Noto Sans JP",sans-serif;color:#fff;overflow:hidden}
+.bn{position:relative;display:grid;background:var(--ink)}
+.pics{display:grid;gap:6px;background:var(--ink)}
+.pics div{overflow:hidden}
+.pics img{width:100%;height:100%;object-fit:cover;display:block}
+.txt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+/* 赤のタータン(ページ両脇と同じ柄)の細い帯 */
+/* ページ両脇と同じ赤＋粉雪の細い帯 */
+.tartan{background-color:#8e1b17;background-image:radial-gradient(circle,rgba(255,255,255,.75) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,255,255,.45) 1px,transparent 1.4px);background-size:22px 26px,15px 19px;background-position:3px 4px,10px 13px}
+.frame{position:absolute;border:1px solid rgba(192,143,90,.6);pointer-events:none}
+.en{display:flex;align-items:center;gap:18px;font-family:"Cormorant Garamond",serif;font-weight:500;color:var(--gold);letter-spacing:.14em;line-height:1}
+.en::before,.en::after{content:"";width:48px;border-top:1px solid var(--gold)}
+.sp{font-family:"Cormorant Garamond",serif;font-weight:500;line-height:.95;letter-spacing:-.01em;white-space:nowrap}
+.sp i{font-style:italic}
+.lb{font-weight:500;color:var(--cream);letter-spacing:.12em;line-height:1.3}
+.ja{font-weight:700;letter-spacing:.06em;line-height:1.3;white-space:nowrap}
+.off{display:inline-flex;align-items:center;line-height:1;white-space:nowrap;color:var(--gold)}
+.off>b{font-family:"Jost",sans-serif;font-weight:500;line-height:.8;letter-spacing:-.02em}
+.off>b .t{font-size:.6em;margin:0 .04em;vertical-align:.18em}
+.off__u{display:flex;flex-direction:column;align-items:flex-start;gap:.04em;margin-left:.05em}
+.off__u i{font-style:normal;display:block;line-height:.9;font-family:"Jost",sans-serif}
+.off__u .p{font-weight:500;font-size:.6em}.off__u .o{font-weight:600;font-size:.4em;letter-spacing:.02em}
+.dt{display:flex;align-items:baseline;gap:10px;line-height:1;white-space:nowrap}
+.dt b{font-family:"Jost",sans-serif;font-weight:400}
+.dt span{font-weight:500}
+.rule{border-top:1px solid rgba(192,143,90,.5)}
+
+/* ===== 1600x900 ===== */
+.s900{width:1600px;height:900px;grid-template-columns:790px minmax(0,1fr) 36px}
+.s900 .pics{grid-template-columns:1.55fr 1fr;grid-template-rows:1fr 1fr}
+.s900 .pics div:first-child{grid-row:1/3}
+.s900 .frame{inset:44px 44px 44px 0}
+.s900 .en{font-size:40px}
+.s900 .sp{font-size:124px;margin-top:18px}
+.s900 .lb{font-size:40px;margin-top:34px}
+.s900 .ja{font-size:52px;margin-top:6px}
+.s900 .rule{width:520px;margin:34px 0 30px}
+.s900 .off{font-size:150px}
+.s900 .dt{margin-top:28px}.s900 .dt b{font-size:88px}.s900 .dt span{font-size:42px}
+
+/* ===== 1600x311 ===== */
+.s311{width:1600px;height:311px;grid-template-columns:456px minmax(0,1fr) 24px}
+.s311 .pics{grid-template-columns:repeat(3,1fr)}
+.s311 .txt{flex-direction:row;gap:0;justify-content:space-evenly;padding-right:22px}
+.s311 .frame{inset:22px 22px 22px 0}
+.s311 .col{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.s311 .en{white-space:nowrap}
+.s311 .en{font-size:24px;gap:12px}.s311 .en::before,.s311 .en::after{width:26px}
+.s311 .sp{font-size:62px;margin-top:10px}
+.s311 .lb{font-size:28px}
+.s311 .vr{width:1px;height:180px;background:rgba(192,143,90,.5)}
+.s311 .ja{font-size:34px;margin-top:4px}
+.s311 .off{font-size:80px}
+.s311 .dt{margin-top:14px}.s311 .dt b{font-size:50px}.s311 .dt span{font-size:26px}
+
+/* ===== 1200x1200 ===== */
+.s1200{width:1200px;height:1200px;grid-template-rows:500px minmax(0,1fr) 30px}
+.s1200 .pics{grid-template-columns:repeat(3,1fr)}
+.s1200 .frame{inset:0 40px 40px}
+.s1200 .en{font-size:44px}
+.s1200 .sp{font-size:124px;margin-top:14px}
+.s1200 .lb{font-size:46px;margin-top:24px}
+.s1200 .ja{font-size:68px;margin-top:2px}
+.s1200 .row{display:flex;align-items:center;gap:44px;margin-top:26px}
+.s1200 .vr{width:1px;height:150px;background:rgba(192,143,90,.5)}
+.s1200 .off{font-size:150px}
+.s1200 .dt{flex-direction:column;align-items:center;gap:10px}.s1200 .dt b{font-size:104px}.s1200 .dt span{font-size:44px}
+</style></head><body>
+<div class="bn" id="bn"></div>
+<script>
+var s = new URLSearchParams(location.search).get('s') || '900';
+var P = ['../img/fv-food-01161.jpg','../img/fv-food-945.jpg','../img/fv-food-01601.jpg'];
+var pics = '<div class="pics">' + P.map(function(p){ return '<div><img src="' + p + '" alt=""></div>'; }).join('') + '</div>';
+var en = '<p class="en">Christmas Cake</p>';
+var sp = '<p class="sp"><i>Special</i> Sale</p>';
+var lb = '<p class="lb">とっておきの3種</p>';
+var ja = '<p class="ja">クリスマスにまだ間に合う</p>';
+var off = '<p class="off"><b>15<span class="t">〜</span>20</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></p>';
+var dt = '<p class="dt"><b>12/18</b><span>(金)10:00まで</span></p>';
+var bn = document.getElementById('bn');
+bn.className = 'bn s' + s;
+if (s === '311'){
+  bn.innerHTML = pics + '<div class="txt"><div class="frame"></div><div class="col">' + en + sp + '</div><div class="vr"></div><div class="col">' + lb.replace('lb"','lb" style="margin:0"') + ja + '</div><div class="vr"></div><div class="col">' + off + dt + '</div></div><div class="tartan"></div>';
+} else if (s === '1200'){
+  bn.innerHTML = pics + '<div class="txt"><div class="frame"></div>' + en + sp + lb + ja + '<div class="row">' + off + '<div class="vr"></div>' + dt + '</div></div><div class="tartan"></div>';
+} else {
+  bn.innerHTML = pics + '<div class="txt"><div class="frame"></div>' + en + sp + lb + ja + '<div class="rule"></div>' + off + dt + '</div><div class="tartan"></div>';
+}
+</script>
+</body></html>
