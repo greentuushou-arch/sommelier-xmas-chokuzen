@@ -158,8 +158,12 @@ a{color:inherit}
   .rail__big small{font-family:"Noto Sans JP",sans-serif;font-size:22px;margin-left:4px}
   .rail__sm{font-size:15px;margin-top:6px}
   .rail__dl{margin-top:24px;padding-top:18px;border-top:1px dotted var(--side-gold);font-size:15px;line-height:1.7}
-  .rail a{display:block;text-decoration:none;margin-top:18px}
-  .rail a img{width:120px;height:120px;object-fit:cover;border-radius:50%;margin:0 auto 8px;transition:transform .3s}
+  .rail a{display:block;text-decoration:none;margin-top:14px}
+  .rail a img{width:104px;height:104px;object-fit:cover;border-radius:12px;margin:0 auto 8px;transition:transform .3s}
+  .rail .rail__shop{margin:0 0 22px;padding-bottom:18px;border-bottom:1px dotted var(--side-gold)}
+  .rail .rail__shop img{width:200px;height:auto;border-radius:0;object-fit:contain;filter:brightness(0) invert(1);margin:0 auto 10px}
+  .rail .rail__shop:hover img{transform:none;opacity:.8}
+  .rail .rail__shop span{color:var(--side-gold)}
   .rail a:hover img{transform:scale(1.04)}
   .rail a span{font-size:14px;line-height:1.5;display:block}
 }
@@ -302,6 +306,10 @@ var ITEMS = [
 ];
 
 var ITEM_URL = 'https://item.rakuten.co.jp/bellevie-harima/';
+/* PC右レール最上部：ショップロゴ → 楽天ショップトップ */
+var SHOP_LINK = '<a class="rail__shop" href="https://www.rakuten.co.jp/bellevie-harima/">' +
+  '<img src="https://www.rakuten.ne.jp/gold/bellevie-harima/sitedesign/img/header/new_logo.svg" alt="ソムリエアットギフト 楽天市場店">' +
+  '<span>ショップトップへ</span></a>';
 var SLIDE_MS = 6500;
 
 function yen(n){ return n.toLocaleString('ja-JP'); }
@@ -338,7 +346,7 @@ function railHtml(it){
 
 function renderItems(){
   document.getElementById('items').innerHTML = ITEMS.map(itemHtml).join('');
-  document.getElementById('railItems').innerHTML = '<p class="rail__lb">とっておきの3種</p>' + ITEMS.map(railHtml).join('');
+  document.getElementById('railItems').innerHTML = SHOP_LINK + '<p class="rail__lb">とっておきの3種</p>' + ITEMS.map(railHtml).join('');
 }
 
 /* FV：3種の写真をゆっくり切り替え、下のケーキ名と連動 */
@@ -362,7 +370,8 @@ function setupShow(){
     next.classList.add('is-on', 'is-enter');
     var img = next.querySelector('img');
     img.style.animation = 'none'; void img.offsetWidth; img.style.animation = '';
-    requestAnimationFrame(function(){ requestAnimationFrame(function(){ next.classList.remove('is-enter'); }); });
+    void next.offsetWidth;
+    setTimeout(function(){ next.classList.remove('is-enter'); }, 20);
     cur = i;
     void btns[cur].offsetWidth;
     btns[cur].classList.add('is-on');
