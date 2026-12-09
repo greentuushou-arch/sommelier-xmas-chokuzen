@@ -77,8 +77,10 @@ a{color:inherit}
 .fv__deal-lb{font-family:var(--serif);font-size:18px;color:#e9e1d5;letter-spacing:.08em}
 .fv__deal .off{font-size:88px;color:var(--gold);margin-top:10px}
 .fv__deal-ch{display:block;margin-top:8px;font-size:26px;font-weight:700;letter-spacing:.1em}
+.fv__period{margin-top:16px;font-size:17px;font-weight:500;color:#e9e1d5;letter-spacing:.06em}
+.fv__period span{margin-left:.6em;font-family:"Jost","Noto Sans JP",sans-serif;font-size:20px;color:#fff}
 
-/* お届け日＋受付終了 */
+/* お届け日＋特別セール終了 */
 .days{background:var(--ink);color:#fff;padding:0 20px 34px;text-align:center}
 .days__in{border:1px solid rgba(177,132,82,.6);padding:20px 12px 18px}
 .days__lb{font-size:15px;font-weight:500;letter-spacing:.14em;color:var(--gold)}
@@ -187,12 +189,12 @@ a{color:inherit}
 <body>
 <canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
-<!-- PC左：受付終了までのカウント -->
+<!-- PC左：特別セール終了までのカウント -->
 <aside class="rail rail--l" aria-hidden="true">
   <p class="rail__en">Christmas Cake</p>
-  <p class="rail__lb">ご注文受付終了まで</p>
-  <p class="rail__big"><span data-cd="d">--</span><small>日</small></p>
-  <p class="rail__sm"><span data-cd="h">--</span>時間<span data-cd="m">--</span>分</p>
+  <p class="rail__lb">特別セール終了まで</p>
+  <p class="rail__big"><small>あと</small><span data-cd="n">--</span><small data-cd="u">日</small></p>
+  <p class="rail__sm" data-deadline-label></p>
   <p class="rail__dl">お届けは<br>12/23・24・25</p>
 </aside>
 <!-- PC右：3種へのショートカット -->
@@ -220,11 +222,12 @@ a{color:inherit}
         <p class="fv__deal-lb">いまなら</p>
         <span class="off"><b>15<span class="t">〜</span>20</b><span class="off__u"><i class="p">%</i><i class="o">OFF</i></span></span>
         <span class="fv__deal-ch">のチャンス!</span>
+        <p class="fv__period">セール期間<span data-deadline-label></span></p>
       </div>
     </div>
   </header>
 
-  <!-- お届け日＋受付終了カウント -->
+  <!-- お届け日＋特別セール終了カウント -->
   <section class="days">
     <div class="days__in">
       <p class="days__lb">冷凍便でお届け</p>
@@ -233,7 +236,7 @@ a{color:inherit}
         <p class="days__d"><b>24</b><span>木</span></p>
         <p class="days__d"><b>25</b><span>金</span></p>
       </div>
-      <p class="days__cd" id="countdown">ご注文受付終了まで<span class="num" data-cd="d">--</span>日<span class="num" data-cd="h">--</span>時間<small data-deadline-label></small></p>
+      <p class="days__cd" id="countdown">特別セール終了まで あと<span class="num" data-cd="n">--</span><span data-cd="u">日</span><small data-deadline-label></small></p>
     </div>
   </section>
 
@@ -276,10 +279,10 @@ a{color:inherit}
 
 <script>
 /* ===== 設定(ここだけ差し替え) =====
-   deadline: ご注文受付終了の日時 */
+   deadline: 特別セール終了の日時 */
 var EVENT = {
-  deadline: '2026-12-18T23:59:59+09:00',
-  deadlineLabel: '12/18(金)23:59まで'
+  deadline: '2026-12-18T10:00:00+09:00',
+  deadlineLabel: '12/18(金)10:00まで'
 };
 
 var CAB = 'https://image.rakuten.co.jp/bellevie-harima/cabinet/';
@@ -411,23 +414,24 @@ function setupWho(){
   reset.addEventListener('click', function(){ apply(null); });
 }
 
-/* 受付終了までのカウント */
+/* 特別セール終了までのカウント(1日を切ったら「あと◯時間」) */
 function setupCountdown(){
   var end = new Date(EVENT.deadline).getTime();
-  var label = document.querySelector('[data-deadline-label]');
-  if (label) label.textContent = EVENT.deadlineLabel;
+  document.querySelectorAll('[data-deadline-label]').forEach(function(el){ el.textContent = EVENT.deadlineLabel; });
   function tick(){
     if (isNaN(end)) return;
     var left = end - Date.now();
     if (left <= 0){
-      document.getElementById('countdown').textContent = 'ご注文の受付は終了しました';
-      document.querySelectorAll('.rail__big, .rail__sm').forEach(function(el){ el.textContent = '受付終了'; });
+      document.getElementById('countdown').textContent = '特別セールは終了しました';
+      document.querySelectorAll('.rail__big, .rail__sm').forEach(function(el){ el.textContent = 'セール終了'; });
       return;
     }
-    var d = Math.floor(left / 864e5), h = Math.floor(left % 864e5 / 36e5), m = Math.floor(left % 36e5 / 6e4);
-    document.querySelectorAll('[data-cd="d"]').forEach(function(el){ el.textContent = d; });
-    document.querySelectorAll('[data-cd="h"]').forEach(function(el){ el.textContent = h; });
-    document.querySelectorAll('[data-cd="m"]').forEach(function(el){ el.textContent = m; });
+    /* 日数は日本時間の日付で数える(12/9なら12/18まで「あと9日」)。当日は残り時間 */
+    var JST = 9 * 36e5, now = Date.now();
+    var d = Math.floor((end + JST) / 864e5) - Math.floor((now + JST) / 864e5), h = Math.ceil(left / 36e5);
+    var n = d >= 1 ? d : h, u = d >= 1 ? '日' : '時間';
+    document.querySelectorAll('[data-cd="n"]').forEach(function(el){ el.textContent = n; });
+    document.querySelectorAll('[data-cd="u"]').forEach(function(el){ el.textContent = u; });
     setTimeout(tick, 30000);
   }
   tick();
