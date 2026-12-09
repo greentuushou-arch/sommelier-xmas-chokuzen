@@ -51,8 +51,8 @@ a{color:inherit}
 /* 写真に重ねる「スペシャルSALE」 */
 .show__frame{position:absolute;inset:14px;z-index:4;border:1px solid rgba(255,255,255,.55);pointer-events:none}
 /* 写真の上部だけ少し暗くして白文字を読ませる(影は使わない) */
-.show__shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(12,9,7,.62) 0%,rgba(12,9,7,.28) 34%,rgba(12,9,7,0) 56%),radial-gradient(ellipse 75% 48% at 0% 100%,rgba(12,9,7,.68) 0%,rgba(12,9,7,.3) 55%,rgba(12,9,7,0) 100%)}
-.fv-off{position:absolute;z-index:4;left:32px;bottom:30px;color:#fff;text-align:left;line-height:1;animation:saleIn 1.6s cubic-bezier(.22,1,.36,1) .6s both}
+.show__shade{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(to bottom,rgba(12,9,7,.62) 0%,rgba(12,9,7,.28) 34%,rgba(12,9,7,0) 56%),radial-gradient(ellipse 75% 48% at 100% 100%,rgba(12,9,7,.68) 0%,rgba(12,9,7,.3) 55%,rgba(12,9,7,0) 100%)}
+.fv-off{position:absolute;z-index:4;right:32px;bottom:30px;color:#fff;text-align:right;line-height:1;animation:saleIn 1.6s cubic-bezier(.22,1,.36,1) .6s both}
 .fv-off .off{font-size:60px}
 .sale{position:absolute;z-index:4;top:34px;left:0;right:0;color:#fff;text-align:center;font-family:"Cormorant Garamond",serif;font-weight:500;line-height:1}
 .sale__sm{display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;letter-spacing:.14em;padding-left:.14em}
