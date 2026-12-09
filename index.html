@@ -14,14 +14,16 @@
   --gold:#b18452;     /* 特集ページの金 */
   --red:#a3241a;      /* %OFFだけに使う深紅 */
   --line:rgba(20,17,15,.16);
+  --side:#8e1b17;     /* PC両脇の赤 */
+  --side-gold:#ecd3ae;/* 赤の上で読める明るい金 */
   --serif:"Noto Serif JP",serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--ink);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-weight:400;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
+body{background:var(--side);color:var(--ink);font-family:"Noto Sans JP",sans-serif;font-weight:400;font-size:16px;line-height:1.85;-webkit-font-smoothing:antialiased}
 img{display:block;width:100%;height:auto}
 a{color:inherit}
-.page{max-width:600px;margin:0 auto;background:var(--ground);overflow:hidden}
+.page{position:relative;z-index:1;max-width:600px;margin:0 auto;background:var(--ground);overflow:hidden}
 .pre{display:block;font-size:14px;font-weight:500;letter-spacing:.18em;color:var(--gold);margin-bottom:10px}
 .ttl{font-family:var(--serif);font-size:27px;font-weight:500;line-height:1.55;word-break:auto-phrase}
 .sec{padding:56px 20px;text-align:center}
@@ -131,6 +133,9 @@ a{color:inherit}
 .back{display:inline-block;margin-top:28px;font-size:16px;font-weight:500;color:var(--gold);text-underline-offset:5px}
 .foot{background:var(--ink);color:#e9e1d5;text-align:center;font-size:14px;padding:22px 20px;font-family:var(--serif);letter-spacing:.1em}
 
+/* ---------- 両脇の粉雪 ---------- */
+.snow{position:fixed;inset:0;z-index:0;pointer-events:none;display:block}
+
 /* ---------- 表示アニメ(控えめ) ---------- */
 .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}
 .rv.is-in{opacity:1;transform:none}
@@ -139,15 +144,15 @@ a{color:inherit}
 /* ---------- PC：両脇レール ---------- */
 .rail{display:none}
 @media (min-width:1100px){
-  .rail{display:block;position:fixed;top:50%;transform:translateY(-50%);width:200px;color:#fff;text-align:center}
+  .rail{display:block;z-index:1;position:fixed;top:50%;transform:translateY(-50%);width:200px;color:#fff;text-align:center}
   .rail--l{right:calc(50% + 330px)}
   .rail--r{left:calc(50% + 330px)}
-  .rail__en{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--gold);line-height:1.1;margin-bottom:18px}
-  .rail__lb{font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--gold)}
+  .rail__en{font-family:"Cormorant Garamond",serif;font-size:28px;color:var(--side-gold);line-height:1.1;margin-bottom:18px}
+  .rail__lb{font-size:14px;font-weight:500;letter-spacing:.16em;color:var(--side-gold)}
   .rail__big{font-family:"Jost",sans-serif;font-size:72px;font-weight:400;line-height:1;margin-top:10px}
   .rail__big small{font-family:"Noto Sans JP",sans-serif;font-size:22px;margin-left:4px}
   .rail__sm{font-size:15px;margin-top:6px}
-  .rail__dl{margin-top:24px;padding-top:18px;border-top:1px dotted var(--gold);font-size:15px;line-height:1.7}
+  .rail__dl{margin-top:24px;padding-top:18px;border-top:1px dotted var(--side-gold);font-size:15px;line-height:1.7}
   .rail a{display:block;text-decoration:none;margin-top:18px}
   .rail a img{width:120px;height:120px;object-fit:cover;border-radius:50%;margin:0 auto 8px;transition:transform .3s}
   .rail a:hover img{transform:scale(1.04)}
@@ -164,6 +169,7 @@ a{color:inherit}
 </style>
 </head>
 <body>
+<canvas class="snow" id="snow" aria-hidden="true"></canvas>
 
 <!-- PC左：受付終了までのカウント -->
 <aside class="rail rail--l" aria-hidden="true">
@@ -410,7 +416,54 @@ function setupReveal(){
   els.forEach(function(e){ io.observe(e); });
 }
 
+/* 両脇の粉雪：小さく、ゆっくり、少しだけ揺れながら落ちる */
+function setupSnow(){
+  var cv = document.getElementById('snow');
+  if (!cv || !cv.getContext) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var ctx = cv.getContext('2d'), flakes = [], w = 0, h = 0, dpr = 1, raf = null;
+  var DENSITY = 0.00012; /* 1pxあたりの粒の数 */
+  function make(y){
+    return { x: Math.random() * w, y: y, r: 0.6 + Math.pow(Math.random(), 2) * 2,
+      vy: 0.25 + Math.random() * 0.55, sway: 0.3 + Math.random() * 0.7,
+      ph: Math.random() * Math.PI * 2, a: 0.35 + Math.random() * 0.5 };
+  }
+  function resize(){
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth; h = window.innerHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(w * h * DENSITY);
+    flakes = [];
+    for (var i = 0; i < n; i++) flakes.push(make(Math.random() * h));
+  }
+  function draw(){
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.vy; f.ph += 0.01;
+      var x = f.x + Math.sin(f.ph) * f.sway * 6;
+      if (f.y > h + 4) flakes[i] = make(-4);
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.arc(x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    raf = requestAnimationFrame(draw);
+  }
+  function start(){
+    cancelAnimationFrame(raf);
+    /* 両脇がないスマホ幅では止める */
+    if (window.innerWidth <= 600){ ctx.clearRect(0, 0, cv.width, cv.height); return; }
+    resize(); draw();
+  }
+  var t; window.addEventListener('resize', function(){ clearTimeout(t); t = setTimeout(start, 200); });
+  start();
+}
+
 renderItems();
+setupSnow();
 setupShow();
 setupWho();
 setupCountdown();
